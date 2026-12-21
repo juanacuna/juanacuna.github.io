@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Juan Carlos Acuña · Desarrollador Full-Stack y Backend Java</title>
   <meta name="description" content="Portafolio de Juan Carlos Acuña, desarrollador Full-Stack y Backend Java en Santiago, Chile. Cloud (GCP / AWS) e IA aplicada.">
-  <meta name="theme-color" content="#0f1217">
+  <meta name="theme-color" content="#090c10">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,10 @@
   </script>
 </head>
 <body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
@@ -38,11 +42,11 @@
       </a>
 
       <nav class="nav" id="siteNav" aria-label="Principal">
-        <a href="#about" data-i18n="navAbout">Sobre mí</a>
-        <a href="#experience" data-i18n="navExperience">Experiencia</a>
-        <a href="#skills" data-i18n="navSkills">Stack</a>
-        <a href="#projects" data-i18n="navProjects">Proyectos</a>
-        <a href="#contact" data-i18n="navContact">Contacto</a>
+        <a href="#about" data-spy="about" data-i18n="navAbout">Sobre mí</a>
+        <a href="#experience" data-spy="experience" data-i18n="navExperience">Experiencia</a>
+        <a href="#skills" data-spy="skills" data-i18n="navSkills">Stack</a>
+        <a href="#projects" data-spy="projects" data-i18n="navProjects">Proyectos</a>
+        <a href="#contact" data-spy="contact" data-i18n="navContact">Contacto</a>
       </nav>
 
       <div class="header-actions">
@@ -63,79 +67,106 @@
       <div class="wrap hero-content">
         <div>
           <p class="kicker" data-i18n="heroKicker">Santiago, Chile</p>
-          <h1>Juan Carlos Acuña</h1>
+          <h1><span>Juan Carlos Acuña</span></h1>
           <p class="hero-role" data-i18n="heroRole">Desarrollador Full-Stack y Backend Java · Cloud (GCP / AWS) · IA aplicada</p>
           <p class="hero-location" data-i18n="heroLocation">Santiago, Chile · originario de Venezuela</p>
+          <div class="focus-ticker" id="focusTicker" aria-hidden="true">
+            <span>Java &amp; Spring</span>
+            <span>Google Cloud (GCP)</span>
+            <span>Applied AI &amp; SDD</span>
+            <span>Angular</span>
+          </div>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="#projects" data-i18n="ctaProjects">Ver proyectos</a>
             <a class="btn btn-ghost" href="https://github.com/juanacuna" target="_blank" rel="noopener noreferrer" data-i18n="ctaGithub">GitHub</a>
           </div>
         </div>
 
-        <aside class="roraima-card">
-          <button type="button" id="openVideo" data-i18n-aria="roraimaPlay" aria-label="Reproducir video del Monte Roraima">
-            <div class="roraima-thumb">
-              <img src="img/home.png" alt="" width="1920" height="818">
+        <div class="hero-side">
+          <aside class="terminal" aria-label="System profile">
+            <div class="terminal-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="termTitle">perfil.sistema</span>
             </div>
-            <div class="roraima-copy">
-              <strong data-i18n="roraimaTitle">Monte Roraima</strong>
-              <p data-i18n="roraimaText">Un tributo visual al tepuy que abre este portafolio. El video se carga solo si decides reproducirlo.</p>
-              <span class="play-link"><span aria-hidden="true">▶</span> <span data-i18n="roraimaPlayShort">Reproducir video</span></span>
-            </div>
-          </button>
-        </aside>
+            <pre id="terminalBody"></pre>
+          </aside>
+
+          <aside class="roraima-card">
+            <button type="button" id="openVideo" data-i18n-aria="roraimaPlay" aria-label="Reproducir video del Monte Roraima">
+              <div class="roraima-thumb">
+                <img src="img/home.png" alt="" width="1920" height="818">
+              </div>
+              <div class="roraima-copy">
+                <strong data-i18n="roraimaTitle">Monte Roraima</strong>
+                <p data-i18n="roraimaText">Un tributo visual al tepuy que abre este portafolio. El video se carga solo si decides reproducirlo.</p>
+                <span class="play-link"><span aria-hidden="true">▶</span> <span data-i18n="roraimaPlayShort">Reproducir video</span></span>
+              </div>
+            </button>
+          </aside>
+        </div>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-index" data-i18n="aboutIndex">01  /  Historia</div>
             <h2 data-i18n="aboutTitle">Sobre mí</h2>
           </div>
         </div>
 
-        <div class="about-grid">
-          <figure class="portrait">
+        <div class="bento about-bento">
+          <figure class="bento-card portrait reveal">
             <img src="img/JC.jpg" alt="Retrato de Juan Carlos Acuña" width="703" height="893" data-i18n-alt="portraitAlt">
           </figure>
-          <div class="about-copy">
+
+          <article class="bento-card story reveal" style="--delay: 60ms;">
             <p data-i18n="aboutP1">Soy Juan Carlos Acuña. Tengo un título en Informática y una especialización Full-Stack Java de CodingDojo, a través de Talento Digital en Chile. Evolucioné hacia el desarrollo de software con foco en cloud en Santiago, Chile, con más de 6 años de experiencia trabajando con Google Cloud Platform (GCP) y experiencia previa en AWS.</p>
             <p data-i18n="aboutP2">Me interesa construir servicios backend sólidos, productos web de punta a punta y sistemas que se puedan operar con claridad en entornos reales.</p>
-            <blockquote class="quote">
+          </article>
+
+          <article class="bento-card quote-card reveal" style="--delay: 100ms;">
+            <blockquote>
               <span data-i18n="quote">"It's about the quality of the worry, I said. I have happier worries now than I used to."</span>
               <cite data-i18n="quoteCite">— David Gilmour</cite>
             </blockquote>
-          </div>
-        </div>
+          </article>
 
-        <div class="gallery">
-          <figure>
+          <figure class="bento-card photo-tile tile-flags reveal" data-lightbox="img/Venezuela-chile.jpg" data-caption-key="flagsCaption" tabindex="0" role="button">
             <img src="img/Venezuela-chile.jpg" alt="Banderas de Chile y Venezuela" width="717" height="403" loading="lazy" data-i18n-alt="flagsAlt">
             <figcaption data-i18n="flagsCaption">Chile y Venezuela</figcaption>
           </figure>
-          <figure>
+          <figure class="bento-card photo-tile tile-roraima reveal" data-lightbox="img/Venezuela-roraima3.jpg" data-caption-key="roraimaCaption" tabindex="0" role="button" style="--delay: 60ms;">
             <img src="img/Venezuela-roraima3.jpg" alt="Monte Roraima sobre un mar de nubes" width="2560" height="1292" loading="lazy" data-i18n-alt="roraimaAlt">
             <figcaption data-i18n="roraimaCaption">Monte Roraima, Venezuela</figcaption>
           </figure>
-          <figure>
+          <figure class="bento-card photo-tile tile-moai reveal" data-lightbox="img/moai-Chile.jpg" data-caption-key="moaiCaption" tabindex="0" role="button" style="--delay: 120ms;">
             <img src="img/moai-Chile.jpg" alt="Moái en Chile" width="2304" height="3108" loading="lazy" data-i18n-alt="moaiAlt">
             <figcaption data-i18n="moaiCaption">Moái, Chile</figcaption>
           </figure>
         </div>
 
-        <h3 style="margin: 36px 0 0;" data-i18n="beyondTitle">Más allá del código</h3>
-        <div class="beyond">
-          <article class="chip-card">
+        <h3 class="section-lead reveal" style="margin: 28px 0 14px; color: var(--text);" data-i18n="beyondTitle">Más allá del código</h3>
+        <div class="bento beyond-bento">
+          <article class="bento-card beyond-linux reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+            </div>
             <h3 data-i18n="beyondLinuxTitle">Linux y homelab</h3>
             <p data-i18n="beyondLinuxText">Infraestructura Linux, self-hosting y un homelab para operar servicios con control propio.</p>
           </article>
-          <article class="chip-card">
+          <article class="bento-card beyond-print reveal" style="--delay: 60ms;">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16v4h8v-4"/></svg>
+            </div>
             <h3 data-i18n="beyondPrintTitle">Impresión 3D</h3>
             <p data-i18n="beyondPrintText">Diseño y fabricación de piezas como práctica constante de prototipado.</p>
           </article>
-          <article class="chip-card">
+          <article class="bento-card beyond-race reveal" style="--delay: 120ms;">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </div>
             <h3 data-i18n="beyondRaceTitle">Sim racing</h3>
             <p data-i18n="beyondRaceText">Sim racing como práctica fuera del teclado.</p>
           </article>
@@ -143,27 +174,36 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="experience">
+    <section class="section" id="experience">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-index" data-i18n="expIndex">02  /  Enfoque</div>
             <h2 data-i18n="expTitle">Experiencia y focos</h2>
           </div>
         </div>
-        <p style="margin: -12px 0 24px; color: var(--muted);" data-i18n="expLead">Tres pilares de trabajo: cloud y backend, producto full-stack e IA aplicada.</p>
-        <div class="pillars">
-          <article class="pillar">
+        <p class="section-lead reveal" data-i18n="expLead">Tres pilares de trabajo: cloud y backend, producto full-stack e IA aplicada.</p>
+        <div class="bento exp-bento">
+          <article class="bento-card pillar-wide reveal">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4z"/><path d="M8 7V5h8v2M8 17v2h8v-2"/></svg>
+            </div>
             <div class="pillar-num">01</div>
             <h3 data-i18n="pillar1Title">Cloud y backend</h3>
             <p data-i18n="pillar1Text">Más de 6 años trabajando en Google Cloud Platform (GCP) y experiencia previa en AWS. Construyo servicios backend y APIs REST en Java y Spring, CI/CD automatizado con GitHub Actions y entornos Linux.</p>
           </article>
-          <article class="pillar">
+          <article class="bento-card reveal" style="--delay: 70ms;">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg>
+            </div>
             <div class="pillar-num">02</div>
             <h3 data-i18n="pillar2Title">Producto full-stack y Micro SaaS</h3>
             <p data-i18n="pillar2Text">Desarrollo web de punta a punta con backends Java/Spring y frontends Angular, entornos estructurados (NPE/producción) y una arquitectura de software pragmática.</p>
           </article>
-          <article class="pillar">
+          <article class="bento-card reveal" style="--delay: 120ms;">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+            </div>
             <div class="pillar-num">03</div>
             <h3 data-i18n="pillar3Title">IA aplicada y Spec-Driven Development (SDD)</h3>
             <p data-i18n="pillar3Text">Integro herramientas de IA en el ciclo de software mediante Spec-Driven Development y construyo capacidades de IA aplicada en sistemas Java (Spring AI / LangChain4j, RAG, agentes y uso de herramientas).</p>
@@ -174,51 +214,58 @@
 
     <section class="section" id="skills">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-index" data-i18n="skillsIndex">03  /  Stack</div>
             <h2 data-i18n="skillsTitle">Tecnologías</h2>
           </div>
         </div>
-        <div class="skills">
-          <article class="skill-card">
-            <h3 data-i18n="skillBackend">Backend y núcleo</h3>
-            <div class="tags">
-              <span>Java</span><span>Spring</span><span>REST APIs</span><span>SQL</span><span>Git</span><span>GitHub</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <h3 data-i18n="skillFrontend">Frontend</h3>
-            <div class="tags">
-              <span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <h3 data-i18n="skillCloud">Cloud y DevOps</h3>
-            <div class="tags">
-              <span>Google Cloud Platform (GCP)</span><span>AWS</span><span>GitHub Actions</span><span>Linux (Ubuntu)</span><span>Homelab / Self-hosting</span>
-            </div>
-          </article>
-          <article class="skill-card">
-            <h3 data-i18n="skillAi">IA e interactivo</h3>
-            <div class="tags">
-              <span>Spec-Driven Development (SDD)</span><span>Spring AI</span><span>LangChain4j</span><span>RAG</span><span>Agents</span><span>Godot 4</span>
-            </div>
-          </article>
+        <div class="skill-filters reveal" role="toolbar" data-i18n-aria="skillFilterLabel" aria-label="Filtrar tecnologías">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todas</button>
+          <button type="button" data-filter="backend" aria-pressed="false" data-i18n="filterBackend">Backend</button>
+          <button type="button" data-filter="frontend" aria-pressed="false" data-i18n="filterFrontend">Frontend</button>
+          <button type="button" data-filter="cloud" aria-pressed="false" data-i18n="filterCloud">Cloud y DevOps</button>
+          <button type="button" data-filter="ai" aria-pressed="false" data-i18n="filterAi">IA y Game Dev</button>
+        </div>
+        <div class="skill-panel reveal">
+          <div class="skill-chips" id="skillChips">
+            <span class="skill-chip" data-cat="backend">Java</span>
+            <span class="skill-chip" data-cat="backend">Spring</span>
+            <span class="skill-chip" data-cat="backend">REST APIs</span>
+            <span class="skill-chip" data-cat="backend">SQL</span>
+            <span class="skill-chip" data-cat="backend">Git</span>
+            <span class="skill-chip" data-cat="backend">GitHub</span>
+            <span class="skill-chip" data-cat="frontend">Angular</span>
+            <span class="skill-chip" data-cat="frontend">TypeScript</span>
+            <span class="skill-chip" data-cat="frontend">JavaScript</span>
+            <span class="skill-chip" data-cat="frontend">HTML5</span>
+            <span class="skill-chip" data-cat="frontend">CSS3</span>
+            <span class="skill-chip" data-cat="cloud">Google Cloud Platform (GCP)</span>
+            <span class="skill-chip" data-cat="cloud">AWS</span>
+            <span class="skill-chip" data-cat="cloud">GitHub Actions</span>
+            <span class="skill-chip" data-cat="cloud">Linux (Ubuntu)</span>
+            <span class="skill-chip" data-cat="cloud">Homelab / Self-hosting</span>
+            <span class="skill-chip" data-cat="ai">Spec-Driven Development (SDD)</span>
+            <span class="skill-chip" data-cat="ai">Spring AI</span>
+            <span class="skill-chip" data-cat="ai">LangChain4j</span>
+            <span class="skill-chip" data-cat="ai">RAG</span>
+            <span class="skill-chip" data-cat="ai">Agents</span>
+            <span class="skill-chip" data-cat="ai">Godot 4</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="projects">
+    <section class="section" id="projects">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <div class="section-index" data-i18n="projectsIndex">04  /  Trabajo</div>
             <h2 data-i18n="projectsTitle">Proyectos destacados</h2>
           </div>
         </div>
         <div class="projects">
-          <article class="project-card">
+          <article class="project-card reveal">
             <div class="project-visual code" aria-hidden="true">
               POST /reconcile<br>
               Spring · Angular · CI/CD
@@ -227,13 +274,14 @@
               <div class="project-meta" data-i18n="p1Meta">Java · Spring · Angular</div>
               <h3 data-i18n="p1Title">Micro SaaS de Conciliación</h3>
               <p data-i18n="p1Text">Plataforma web de conciliación de punta a punta, con backend Java/Spring, frontend Angular y pipelines de CI/CD.</p>
+              <div class="badges"><span class="badge">Java</span><span class="badge">Spring</span><span class="badge">Angular</span><span class="badge">CI/CD</span></div>
               <div class="project-links">
                 <a href="https://github.com/juanacuna/micro-saas-api-base" target="_blank" rel="noopener noreferrer" data-i18n="p1Link">Ver repositorio base</a>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" style="--delay: 70ms;">
             <div class="project-visual code" aria-hidden="true">
               ZONE 88<br>
               Godot 4 · 2.5D shmup
@@ -242,10 +290,11 @@
               <div class="project-meta" data-i18n="p2Meta">Godot 4 · Indie</div>
               <h3 data-i18n="p2Title">Zone 88: Wings for Hire</h3>
               <p data-i18n="p2Text">Shoot 'em up indie 2.5D de desplazamiento lateral desarrollado en Godot 4: un sucesor espiritual moderno en HD de U.N. Squadron (SNES).</p>
+              <div class="badges"><span class="badge">Godot 4</span><span class="badge">2.5D</span><span class="badge">Indie</span></div>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal">
             <div class="project-visual code" aria-hidden="true">
               QUINIELA 2026<br>
               /quiniela/
@@ -254,13 +303,14 @@
               <div class="project-meta" data-i18n="p3Meta">Web app · En vivo</div>
               <h3 data-i18n="p3Title">Quiniela Web App</h3>
               <p data-i18n="p3Text">Aplicación interactiva de pronósticos deportivos, conservada y jugable directamente en este sitio.</p>
+              <div class="badges"><span class="badge">HTML</span><span class="badge">Firebase</span><span class="badge">Live</span></div>
               <div class="project-links">
                 <a href="./quiniela/" data-i18n="p3Link">Abrir quiniela</a>
               </div>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" style="--delay: 70ms;">
             <div class="project-visual">
               <img src="img/Covid.PNG" alt="Captura del explorador de datos COVID-19" width="800" height="500" loading="lazy" data-i18n-alt="p4Alt">
             </div>
@@ -268,6 +318,7 @@
               <div class="project-meta" data-i18n="p4Meta">Proyecto temprano</div>
               <h3 data-i18n="p4Title">Explorador de datos COVID-19</h3>
               <p data-i18n="p4Text">Proyecto web temprano, conservado del portafolio original.</p>
+              <div class="badges"><span class="badge">JavaScript</span><span class="badge">API</span></div>
               <div class="project-links">
                 <a href="./Coronavirus/covid19.html" data-i18n="p4Link">Abrir explorador</a>
               </div>
@@ -279,7 +330,7 @@
 
     <section class="section" id="contact">
       <div class="wrap contact-grid">
-        <div class="contact-card">
+        <div class="contact-card reveal">
           <div class="section-index" data-i18n="contactIndex">05  /  Contacto</div>
           <h2 data-i18n="contactTitle">Contacto</h2>
           <p data-i18n="contactText">El mejor punto de partida es GitHub y los proyectos publicados en este sitio.</p>
@@ -288,7 +339,7 @@
             <a class="btn btn-ghost" href="./quiniela/">/quiniela/</a>
           </div>
         </div>
-        <div class="contact-card">
+        <div class="contact-card reveal" style="--delay: 70ms;">
           <div class="contact-list">
             <a href="https://github.com/juanacuna" target="_blank" rel="noopener noreferrer">
               <span>GitHub</span>
@@ -319,6 +370,17 @@
         <button class="icon-btn" id="closeVideo" type="button" data-i18n-aria="modalClose" aria-label="Cerrar video">✕</button>
       </div>
       <video id="roraimaVideo" controls playsinline preload="none"></video>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-bar">
+        <h2 id="lightboxTitle"></h2>
+        <button class="icon-btn" id="closeLightbox" type="button" data-i18n-aria="lightboxClose" aria-label="Cerrar imagen">✕</button>
+      </div>
+      <img id="lightboxImage" alt="">
     </div>
   </div>
 
