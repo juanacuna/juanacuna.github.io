@@ -1,6 +1,7 @@
 (function () {
   const STORAGE_KEY = "portfolio-lang";
   const VIDEO_SRC = "vid/MOUNT%20RORAIMA%20_Heaven%20On%20Earth_1080p.mp4";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const translations = {
     es: {
@@ -22,6 +23,7 @@
       heroLocation: "Santiago, Chile · originario de Venezuela",
       ctaProjects: "Ver proyectos",
       ctaGithub: "GitHub",
+      termTitle: "perfil.sistema",
       roraimaTitle: "Monte Roraima",
       roraimaText:
         "Un tributo visual al tepuy que abre este portafolio. El video se carga solo si decides reproducirlo.",
@@ -51,8 +53,7 @@
       beyondPrintText:
         "Diseño y fabricación de piezas como práctica constante de prototipado.",
       beyondRaceTitle: "Sim racing",
-      beyondRaceText:
-        "Sim racing como práctica fuera del teclado.",
+      beyondRaceText: "Sim racing como práctica fuera del teclado.",
       expIndex: "02  /  Enfoque",
       expTitle: "Experiencia y focos",
       expLead:
@@ -68,10 +69,12 @@
         "Integro herramientas de IA en el ciclo de software mediante Spec-Driven Development y construyo capacidades de IA aplicada en sistemas Java (Spring AI / LangChain4j, RAG, agentes y uso de herramientas).",
       skillsIndex: "03  /  Stack",
       skillsTitle: "Tecnologías",
-      skillBackend: "Backend y núcleo",
-      skillFrontend: "Frontend",
-      skillCloud: "Cloud y DevOps",
-      skillAi: "IA e interactivo",
+      skillFilterLabel: "Filtrar tecnologías",
+      filterAll: "Todas",
+      filterBackend: "Backend",
+      filterFrontend: "Frontend",
+      filterCloud: "Cloud y DevOps",
+      filterAi: "IA y Game Dev",
       projectsIndex: "04  /  Trabajo",
       projectsTitle: "Proyectos destacados",
       p1Meta: "Java · Spring · Angular",
@@ -90,8 +93,7 @@
       p3Link: "Abrir quiniela",
       p4Meta: "Proyecto temprano",
       p4Title: "Explorador de datos COVID-19",
-      p4Text:
-        "Proyecto web temprano, conservado del portafolio original.",
+      p4Text: "Proyecto web temprano, conservado del portafolio original.",
       p4Link: "Abrir explorador",
       p4Alt: "Captura del explorador de datos COVID-19",
       contactIndex: "05  /  Contacto",
@@ -103,6 +105,7 @@
       footer: "Juan Carlos Acuña · Santiago, Chile",
       modalTitle: "Monte Roraima",
       modalClose: "Cerrar video",
+      lightboxClose: "Cerrar imagen",
     },
     en: {
       title: "Juan Carlos Acuña · Full-Stack & Backend Java Developer",
@@ -123,6 +126,7 @@
       heroLocation: "Santiago, Chile · originally from Venezuela",
       ctaProjects: "View projects",
       ctaGithub: "GitHub",
+      termTitle: "system.profile",
       roraimaTitle: "Mount Roraima",
       roraimaText:
         "A visual tribute to the tepui that opens this portfolio. The video loads only if you choose to play it.",
@@ -152,8 +156,7 @@
       beyondPrintText:
         "Designing and fabricating parts as a steady prototyping practice.",
       beyondRaceTitle: "Sim racing",
-      beyondRaceText:
-        "Sim racing as a practice away from the keyboard.",
+      beyondRaceText: "Sim racing as a practice away from the keyboard.",
       expIndex: "02  /  Focus",
       expTitle: "Experience and focus areas",
       expLead:
@@ -169,10 +172,12 @@
         "I integrate AI tools into the software lifecycle through Spec-Driven Development and build applied AI capabilities in Java systems (Spring AI / LangChain4j, RAG, agents and tool-use).",
       skillsIndex: "03  /  Stack",
       skillsTitle: "Tech stack",
-      skillBackend: "Backend and core",
-      skillFrontend: "Frontend",
-      skillCloud: "Cloud and DevOps",
-      skillAi: "AI and interactive",
+      skillFilterLabel: "Filter technologies",
+      filterAll: "All",
+      filterBackend: "Backend",
+      filterFrontend: "Frontend",
+      filterCloud: "Cloud & DevOps",
+      filterAi: "AI & Game Dev",
       projectsIndex: "04  /  Work",
       projectsTitle: "Featured projects",
       p1Meta: "Java · Spring · Angular",
@@ -204,8 +209,42 @@
       footer: "Juan Carlos Acuña · Santiago, Chile",
       modalTitle: "Mount Roraima",
       modalClose: "Close video",
+      lightboxClose: "Close image",
     },
   };
+
+  const terminalCopy = {
+    es: {
+      location: "Santiago, CL",
+      origin: "Venezuela",
+      cloud: ["GCP (6+ años)", "AWS"],
+      focus: ["Java/Spring", "IA aplicada", "SDD"],
+      status: "Construyendo Micro SaaS y Zone 88",
+      keys: {
+        location: "ubicacion",
+        origin: "origen",
+        cloud: "cloud",
+        focus: "foco",
+        status: "estado",
+      },
+    },
+    en: {
+      location: "Santiago, CL",
+      origin: "Venezuela",
+      cloud: ["GCP (6+ yrs)", "AWS"],
+      focus: ["Java/Spring", "Applied AI", "SDD"],
+      status: "Building Micro SaaS & Zone 88",
+      keys: {
+        location: "location",
+        origin: "origin",
+        cloud: "cloud",
+        focus: "focus",
+        status: "status",
+      },
+    },
+  };
+
+  let currentLang = "es";
 
   function detectLanguage() {
     try {
@@ -218,8 +257,24 @@
     return browser.startsWith("en") ? "en" : "es";
   }
 
+  function renderTerminal(lang) {
+    const node = document.getElementById("terminalBody");
+    if (!node) return;
+    const data = terminalCopy[lang] || terminalCopy.es;
+    const k = data.keys;
+    node.innerHTML =
+      '<span class="t-punc">{</span>\n' +
+      '  <span class="t-key">"' + k.location + '"</span><span class="t-punc">:</span> <span class="t-str">"' + data.location + '"</span><span class="t-punc">,</span>\n' +
+      '  <span class="t-key">"' + k.origin + '"</span><span class="t-punc">:</span> <span class="t-str">"' + data.origin + '"</span><span class="t-punc">,</span>\n' +
+      '  <span class="t-key">"' + k.cloud + '"</span><span class="t-punc">:</span> <span class="t-punc">[</span><span class="t-str">"' + data.cloud[0] + '"</span><span class="t-punc">, </span><span class="t-str">"' + data.cloud[1] + '"</span><span class="t-punc">]</span><span class="t-punc">,</span>\n' +
+      '  <span class="t-key">"' + k.focus + '"</span><span class="t-punc">:</span> <span class="t-punc">[</span><span class="t-str">"' + data.focus[0] + '"</span><span class="t-punc">, </span><span class="t-str">"' + data.focus[1] + '"</span><span class="t-punc">, </span><span class="t-str">"' + data.focus[2] + '"</span><span class="t-punc">]</span><span class="t-punc">,</span>\n' +
+      '  <span class="t-key">"' + k.status + '"</span><span class="t-punc">:</span> <span class="t-str">"' + data.status + '"</span>\n' +
+      '<span class="t-punc">}</span>';
+  }
+
   function applyLanguage(lang) {
     const dict = translations[lang] || translations.es;
+    currentLang = lang;
     document.documentElement.lang = lang;
     document.title = dict.title;
 
@@ -244,6 +299,14 @@
     document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang-btn") === lang));
     });
+
+    renderTerminal(lang);
+
+    const lightbox = document.getElementById("lightbox");
+    const captionKey = lightbox && lightbox.getAttribute("data-caption-key");
+    if (captionKey && dict[captionKey]) {
+      document.getElementById("lightboxTitle").textContent = dict[captionKey];
+    }
 
     try {
       localStorage.setItem(STORAGE_KEY, lang);
@@ -276,6 +339,198 @@
     });
   }
 
+  function setupScrollSpy() {
+    const links = Array.from(document.querySelectorAll("[data-spy]"));
+    const sections = links
+      .map((link) => document.getElementById(link.getAttribute("data-spy")))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("data-spy") === entry.target.id);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0.1 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    const hero = document.getElementById("top");
+    if (hero) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0.45)) {
+            links.forEach((link) => link.classList.remove("is-active"));
+          }
+        },
+        { threshold: [0.45] }
+      );
+      heroObserver.observe(hero);
+    }
+  }
+
+  function setupReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (reduceMotion) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    items.forEach((item) => observer.observe(item));
+    window.setTimeout(() => {
+      items.forEach((item) => item.classList.add("is-visible"));
+    }, 1800);
+  }
+
+  function setupFilters() {
+    const buttons = document.querySelectorAll("[data-filter]");
+    const chips = document.querySelectorAll(".skill-chip");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === btn)));
+        chips.forEach((chip) => {
+          const show = filter === "all" || chip.getAttribute("data-cat") === filter;
+          chip.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+
+  function setupTicker() {
+    const tags = Array.from(document.querySelectorAll("#focusTicker span"));
+    if (!tags.length) return;
+    if (reduceMotion) {
+      tags[0].classList.add("is-live");
+      return;
+    }
+    let index = 0;
+    tags[0].classList.add("is-live");
+    window.setInterval(() => {
+      tags[index].classList.remove("is-live");
+      index = (index + 1) % tags.length;
+      tags[index].classList.add("is-live");
+    }, 2200);
+  }
+
+  function setupSpotlight() {
+    if (reduceMotion) return;
+    const cards = document.querySelectorAll(".bento-card, .project-card, .skill-chip");
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        document.documentElement.style.setProperty("--mx", event.clientX + "px");
+        document.documentElement.style.setProperty("--my", event.clientY + "px");
+      },
+      { passive: true }
+    );
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--cx", event.clientX - rect.left + "px");
+        card.style.setProperty("--cy", event.clientY - rect.top + "px");
+      });
+    });
+  }
+
+  function setupCanvas() {
+    const canvas = document.getElementById("bgCanvas");
+    if (!canvas || reduceMotion) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let raf = 0;
+    let running = true;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(46, Math.floor((width * height) / 28000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+      }));
+    }
+
+    function drawGrid() {
+      ctx.strokeStyle = "rgba(255,255,255,0.035)";
+      ctx.lineWidth = 1;
+      const step = 48;
+      for (let x = 0; x < width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+    }
+
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, width, height);
+      drawGrid();
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+        ctx.fillStyle = "rgba(94, 224, 208, 0.55)";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      for (let i = 0; i < particles.length; i += 1) {
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            ctx.strokeStyle = "rgba(253, 112, 20," + (0.12 * (1 - dist / 120)) + ")";
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    resize();
+    frame();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => {
+      running = document.visibilityState === "visible";
+      if (running) frame();
+      else window.cancelAnimationFrame(raf);
+    });
+  }
+
   function setupVideo() {
     const modal = document.getElementById("videoModal");
     const video = document.getElementById("roraimaVideo");
@@ -285,16 +540,12 @@
     if (!modal || !video || !openBtn || !closeBtn || !backdrop) return;
 
     function openModal() {
-      if (!video.getAttribute("src")) {
-        video.setAttribute("src", VIDEO_SRC);
-      }
+      if (!video.getAttribute("src")) video.setAttribute("src", VIDEO_SRC);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       closeBtn.focus();
       const playAttempt = video.play();
-      if (playAttempt && typeof playAttempt.catch === "function") {
-        playAttempt.catch(() => {});
-      }
+      if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
     }
 
     function closeModal() {
@@ -314,6 +565,50 @@
     });
   }
 
+  function setupLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const image = document.getElementById("lightboxImage");
+    const title = document.getElementById("lightboxTitle");
+    const closeBtn = document.getElementById("closeLightbox");
+    const backdrop = document.getElementById("lightboxBackdrop");
+    if (!lightbox || !image || !title || !closeBtn || !backdrop) return;
+
+    function openLightbox(tile) {
+      const src = tile.getAttribute("data-lightbox");
+      const captionKey = tile.getAttribute("data-caption-key");
+      const dict = translations[currentLang] || translations.es;
+      image.src = src;
+      image.alt = tile.querySelector("img") ? tile.querySelector("img").alt : "";
+      title.textContent = dict[captionKey] || "";
+      lightbox.setAttribute("data-caption-key", captionKey || "");
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      image.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll("[data-lightbox]").forEach((tile) => {
+      tile.addEventListener("click", () => openLightbox(tile));
+      tile.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(tile);
+        }
+      });
+    });
+
+    closeBtn.addEventListener("click", closeLightbox);
+    backdrop.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     try {
       const lang = detectLanguage();
@@ -324,7 +619,14 @@
       });
 
       setupNav();
+      setupScrollSpy();
+      setupReveal();
+      setupFilters();
+      setupTicker();
+      setupSpotlight();
+      setupCanvas();
       setupVideo();
+      setupLightbox();
     } catch (err) {
       revealPage();
     }
